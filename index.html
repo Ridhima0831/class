@@ -1,0 +1,56 @@
+// Base class: Person
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  // Method to display basic info
+  displayInfo() {
+    console.log(`Name: ${this.name}, Age: ${this.age}`);
+  }
+}
+
+// Derived class: Student
+class Student extends Person {
+  constructor(name, age, grade) {
+    super(name, age); // Call the constructor of Person
+    this.grade = grade;
+  }
+
+  // Override displayInfo to include grade
+  displayInfo() {
+    console.log(`Student Name: ${this.name}, Age: ${this.age}, Grade: ${this.grade}`);
+  }
+
+  study() {
+    console.log(`${this.name} is studying.`);
+  }
+}
+
+// Derived class: Teacher
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age); // Call the constructor of Person
+    this.subject = subject;
+  }
+
+  // Override displayInfo to include subject
+  displayInfo() {
+    console.log(`Teacher Name: ${this.name}, Age: ${this.age}, Subject: ${this.subject}`);
+  }
+
+  teach() {
+    console.log(`${this.name} is teaching ${this.subject}.`);
+  }
+}
+
+// Example usage
+const student1 = new Student("Alice", 20, "A");
+const teacher1 = new Teacher("Mr. Smith", 45, "Mathematics");
+
+student1.displayInfo(); // Student Name: Alice, Age: 20, Grade: A
+student1.study();       // Alice is studying.
+
+teacher1.displayInfo(); // Teacher Name: Mr. Smith, Age: 45, Subject: Mathematics
+teacher1.teach();       // Mr. Smith is teaching Mathematics.
